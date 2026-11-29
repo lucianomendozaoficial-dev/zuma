@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -5631,10 +5631,13 @@ const App = (() => {
             '<div class="control-caja__item"><span>N° de venta</span><b>' + escapeHtml(nroVenta) + '</b></div>' +
             '<div class="control-caja__item"><span>Total</span><b class="is-total">' + formatPrice(compra.total) + '</b></div>' +
           '</div>' +
-          '<div class="control-caja__hint">El QR lleva el total y el N° de venta para la caja.</div>' +
+          '<div class="control-caja__hint">El control escanea este QR para validar la salida. No confirma ni modifica la compra.</div>' +
         '</div>' +
 
         '<div class="checkout-actions">' +
+          '<button class="btn btn--primary btn--lg" type="button" onclick="App.showControlPass(' + index + ')">' +
+            '<i class="fa-solid fa-shield-halved"></i> Mostrar a control' +
+          '</button>' +
           '<button class="btn btn--secondary btn--lg" type="button" onclick="Nav.back()">' +
             '<i class="fa-solid fa-arrow-left"></i> Volver al historial' +
           '</button>' +
@@ -5652,6 +5655,13 @@ const App = (() => {
     const m = document.getElementById('historyDetailModal');
     if (m) m.classList.remove('active');
     document.body.classList.remove('no-scroll');
+  }
+  function showControlPass(index) {
+    loadHistory();
+    const compra = history[index];
+    if (!compra) { showToast('No encontramos esa compra.', 'error'); return; }
+    try { closeHistoryDetail(); } catch (e) {}
+    Cart.showControlPass(compra);
   }
   async function deleteHistory(index) {
     loadHistory();
@@ -5820,7 +5830,7 @@ function registrarSW() {
     getSessionToken, saveSessionToken, refreshCustomerSession,
     showRegisterModal, hideRegisterModal, showUserModal, hideUserModal,
     setPendingAction, renderHome, renderHistory,
-    openHistoryDetail, closeHistoryDetail, deleteHistory,
+    openHistoryDetail, closeHistoryDetail, deleteHistory, showControlPass,
     showProfileEdit, closeProfileEdit, saveProfile, renderProfileAvatar,
     showAuthModal, switchAuthMode, loginFromForm, showAuthOrRegister,
     openDatePicker, closeDatePicker, clearDatePicker, confirmDatePicker,
@@ -6823,6 +6833,13 @@ const Cart = (() => {
     decirSalida();
   }
 
+  function showControlPass(sale) {
+    if (!sale) return;
+    lastSale = sale;
+    renderSalida();
+    Nav.go('salida');
+  }
+
   function renderSalida() {
     const sale = lastSale || pendingSale;
     const c = document.getElementById('salidaContent');
@@ -6846,7 +6863,12 @@ const Cart = (() => {
         '<div class="salida-badge">' +
           '<i class="fa-solid fa-shield-halved"></i>' +
           '<span><b>Mostrale esta pantalla en la salida</b>' +
-          '<span>El control de la puerta verifica que coincida con lo que lleva.</span></span>' +
+          '<span>El control escanea el QR y verifica el detalle.</span></span>' +
+        '</div>' +
+
+        '<div class="salida-qr">' +
+          '<img src="' + buildQRImageUrl(buildQrPayload(sale), 240) + '" alt="QR de control" width="220" height="220">' +
+          '<div><i class="fa-solid fa-qrcode"></i> Este QR lo escanea el control</div>' +
         '</div>' +
 
         '<div class="salida-meta">' +
@@ -7017,7 +7039,7 @@ const Cart = (() => {
     add, changeQty, removeItem, goToCheckout, goToPayment, cancelPayment, finish,
     renderPayment, openPinPad, authorizePin, renderControl, mostrarSalida, renderSalida,
     goToMetodo, elegirMetodo, goToResumen, goToQrVenta, cancelCurrentSale, abandonSale,
-    metodoLabel, codigoVenta, codigoLegible,
+    metodoLabel, codigoVenta, codigoLegible, showControlPass,
   };
 })();
 window.Cart = Cart;
@@ -7484,3 +7506,8 @@ img, svg, video, canvas { max-width: 100%; }
 @media (max-width: 600px) {
   input, select, textarea { font-size: 16px !important; }
 }
+
+.salida-qr{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--border-light);border-radius:var(--r-lg);padding:12px;margin-bottom:14px;}
+.salida-qr img{width:220px;height:220px;max-width:70vw;max-height:70vw;display:block;border-radius:6px;}
+.salida-qr div{font-size:10.5px;font-weight:800;color:var(--text-secondary);display:flex;align-items:center;gap:5px;text-align:center;}
+.salida-qr i{color:var(--brand);}
