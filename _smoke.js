@@ -47,7 +47,7 @@ check('suena al escanear', /function sonarEscaneo/.test(html));
 check('elige método de pago', /function goToMetodo/.test(html));
 check('muestra resumen', /function goToResumen/.test(html));
 check('genera el QR de la venta', /zuma_sale_create/.test(html) && /function goToQrVenta/.test(html));
-check('muestra el ID único', /id="saleSuccessId"/.test(html) && /ID único de la venta/.test(html));
+check('muestra la confirmación ilustrada', /id="saleSuccess"/.test(html) && /sale-success__illustration/.test(html) && /La cajera ya la registró/.test(html) && !/ID único de la venta/.test(html));
 check('espera la confirmación en tiempo real', /zuma_sale_status/.test(html) && /startSaleWatch/.test(html) && /sale-wait/.test(html));
 check('tiene animación/comprobante de salida', /id="saleSuccess"/.test(html) && /confirmSaleAndFinish/.test(html));
 check('la venta usa la cuenta global', /zuma_sale_create_global/.test(html));

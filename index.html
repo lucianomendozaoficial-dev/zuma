@@ -2691,7 +2691,113 @@ img, svg, video, canvas { max-width: 100%; }
 .salida-qr img{width:220px;height:220px;max-width:70vw;max-height:70vw;display:block;border-radius:6px;}
 .salida-qr div{font-size:10.5px;font-weight:800;color:var(--text-secondary);display:flex;align-items:center;gap:5px;text-align:center;}
 .salida-qr i{color:var(--brand);}
-</style>
+
+/* ================================================================
+   PAGO · selector ilustrado
+   ================================================================ */
+.pay-hero{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#EFF6FF,#F8FAFF);border:1px solid var(--brand-light);border-radius:var(--r-xl);padding:18px;margin-bottom:14px;overflow:hidden;position:relative;}
+.pay-hero__art{width:104px;height:92px;position:relative;flex:none;}
+.pay-hero__wallet{position:absolute;left:20px;top:18px;width:58px;height:50px;border-radius:15px;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 10px 24px rgba(37,99,235,.35);transform:rotate(-6deg);}
+.pay-hero__card{position:absolute;width:48px;height:31px;border-radius:9px;background:#fff;border:1px solid #DBEAFE;display:grid;place-items:center;font-size:14px;box-shadow:0 6px 14px rgba(15,23,42,.10);}
+.pay-hero__card--one{right:2px;top:10px;color:#7C3AED;transform:rotate(12deg);}
+.pay-hero__card--two{left:2px;bottom:2px;color:#059669;transform:rotate(9deg);}
+.pay-hero__spark{position:absolute;right:8px;bottom:8px;color:#F59E0B;font-size:13px;animation:paySpark 2s ease-in-out infinite;}
+@keyframes paySpark{0%,100%{transform:scale(.8) rotate(0);opacity:.55}50%{transform:scale(1.2) rotate(18deg);opacity:1}}
+.pay-hero__txt{min-width:0;}
+.pay-hero .kicker{display:block;font-size:8px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--brand);margin-bottom:2px;}
+.pay-hero h2{font-size:22px;font-weight:900;letter-spacing:-.7px;line-height:1.12;margin:0 0 4px;}
+.pay-hero p{font-size:11.5px;font-weight:600;color:var(--text-secondary);line-height:1.4;margin:0;}
+.metodo-btn__check{width:24px;height:24px;border-radius:50%;background:#F1F5F9;color:#CBD5E1;display:grid;place-items:center;font-size:10px;flex:none;transition:.2s;}
+.metodo-btn.is-on .metodo-btn__check{background:var(--brand);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.28);}
+.metodo-btn.is-on{background:linear-gradient(135deg,#F8FAFF,#EFF6FF);}
+.metodo-btn__chev{display:none;}
+.metodo-nota{display:flex;align-items:center;gap:6px;justify-content:center;font-size:10.5px;font-weight:700;color:var(--text-tertiary);}
+.metodo-nota i{color:#10B981;}
+@media (max-width:430px){
+  .pay-hero{padding:14px;gap:10px;}
+  .pay-hero__art{width:78px;height:74px;transform:scale(.86);transform-origin:left center;}
+  .pay-hero h2{font-size:19px;}
+  .pay-hero p{font-size:10.5px;}
+}
+/* Confirmación ilustrada */
+.sale-success__illustration{position:relative;width:180px;height:158px;display:grid;place-items:center;margin-bottom:6px;}
+.sale-success__glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.24),rgba(37,99,235,0) 70%);animation:successGlow 2s ease-in-out infinite;}
+.sale-success__receipt{position:absolute;width:82px;height:102px;border-radius:12px;background:#fff;border:1.5px solid #DBEAFE;box-shadow:0 16px 34px rgba(37,99,235,.18);transform:rotate(-8deg) translate(-18px,8px);padding:16px 12px;animation:successReceipt .7s .08s var(--ease-spring) both;z-index:1;}
+.sale-success__r-line{display:block;height:5px;border-radius:99px;background:#DBEAFE;margin-bottom:7px;}
+.sale-success__r-line--short{width:62%;background:#EFF6FF;}
+.sale-success__r-total{display:block;height:9px;border-radius:99px;background:#BFDBFE;margin-top:14px;width:78%;}
+.sale-success__ring{z-index:2;transform:translate(30px,-20px);}
+.sale-success__star{position:absolute;color:#F59E0B;z-index:3;animation:successStar 2.2s ease-in-out infinite;}
+.sale-success__star--1{right:4px;top:14px;font-size:16px;}
+.sale-success__star--2{left:10px;bottom:20px;font-size:11px;animation-delay:.35s;}
+.sale-success__star--3{right:18px;bottom:10px;font-size:7px;color:#60A5FA;animation-delay:.6s;}
+.sale-success__note{display:inline-flex;align-items:center;gap:6px;margin-top:15px;font-size:10.5px;font-weight:800;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:999px;padding:7px 11px;animation:successFade .5s .5s both;}
+@keyframes successGlow{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+@keyframes successReceipt{0%{opacity:0;transform:rotate(-16deg) translate(-34px,20px) scale(.7)}100%{opacity:1;transform:rotate(-8deg) translate(-18px,8px) scale(1)}}
+@keyframes successStar{0%,100%{transform:scale(.8) rotate(0);opacity:.6}50%{transform:scale(1.25) rotate(20deg);opacity:1}}
+.sale-success__title{margin-top:0;}
+@media (max-width:430px){.sale-success__illustration{width:150px;height:136px;}.sale-success__receipt{width:70px;height:88px;}.sale-success__ring{width:84px;height:84px;font-size:34px;transform:translate(24px,-16px);}.sale-success__title{font-size:23px;}}
+/* ================================================================
+   HISTORIAL · rediseño
+   ================================================================ */
+.hist-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1D4ED8,#2563EB 55%,#3B82F6);border-radius:22px;padding:18px 16px;color:#fff;box-shadow:0 14px 30px rgba(37,99,235,.26);margin-bottom:12px;position:relative;overflow:hidden;}
+.hist-hero::after{content:'';position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.10);}
+.hist-hero__art{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:23px;flex:none;position:relative;border:1px solid rgba(255,255,255,.22);}
+.hist-hero__art span{position:absolute;width:10px;height:10px;border-radius:50%;background:#FBBF24;right:8px;top:8px;}
+.hist-hero__txt{flex:1;min-width:0;position:relative;z-index:1;}
+.hist-hero .kicker{display:block;font-size:8px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;opacity:.72;margin-bottom:2px;}
+.hist-hero h2{font-size:23px;font-weight:900;letter-spacing:-.8px;line-height:1.05;margin:0;}
+.hist-hero p{font-size:10.5px;font-weight:700;opacity:.78;margin:3px 0 0;}
+.hist-hero__total{text-align:right;position:relative;z-index:1;flex:none;}
+.hist-hero__total span{display:block;font-size:8px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;opacity:.7;}
+.hist-hero__total b{display:block;font-size:18px;font-weight:900;letter-spacing:-.5px;margin-top:1px;}
+.hist-hero__total small{display:block;font-size:9px;font-weight:700;opacity:.68;margin-top:1px;}
+.hist-hint{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10px;font-weight:700;color:var(--text-tertiary);margin:0 0 12px;}
+.hist-wrap .history-list{padding:0;max-width:none;gap:9px;}
+.history-card{position:relative;padding:13px 12px;gap:10px;align-items:stretch;animation:histCardIn .42s var(--ease-spring) both;animation-delay:calc(var(--i,0) * 45ms);}
+@keyframes histCardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.history-card__day{width:46px;flex:none;border-radius:13px;background:linear-gradient(160deg,#EFF6FF,#DBEAFE);border:1px solid #BFDBFE;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand);}
+.history-card__day b{font-size:18px;font-weight:900;line-height:1;letter-spacing:-.5px;}
+.history-card__day span{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;opacity:.8;}
+.history-card__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.history-card__store{font-size:10px;font-weight:900;color:var(--text-tertiary);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.history-card__store i{color:var(--brand);margin-right:2px;}
+.history-card__amount{font-size:15px;font-weight:900;letter-spacing:-.4px;color:var(--text);flex:none;}
+.history-card__meta{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:4px;font-size:9.5px;font-weight:700;color:var(--text-secondary);}
+.history-card__meta i{font-size:9px;color:var(--text-tertiary);margin-right:2px;}
+.history-card__items{font-size:9px;font-weight:600;color:var(--text-tertiary);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.history-card__chev{position:absolute;right:8px;bottom:9px;font-size:8px;color:#CBD5E1;}
+.history-card__del{width:28px;height:28px;font-size:10px;align-self:center;background:#F8FAFC;color:#CBD5E1;}
+.history-card__del:hover{background:#FEF2F2;color:#DC2626;}
+.history-card__info{display:flex;flex-direction:column;justify-content:center;}
+@media (max-width:430px){.hist-hero{padding:15px 13px;gap:10px;}.hist-hero h2{font-size:20px;}.hist-hero__art{width:44px;height:44px;font-size:19px;}.hist-hero__total b{font-size:15px;}.history-card{padding:11px 10px;}.history-card__day{width:42px;}.history-card__amount{font-size:14px;}}
+/* ================================================================
+   HOME · barra de pago y tarjeta
+   ================================================================ */
+.balance-card__footer{justify-content:flex-end;}
+.balance-card__stat{display:none;}
+.compra-pago{background:linear-gradient(135deg,#FFFFFF,#F0F7FF);border:1.5px solid #DBEAFE;box-shadow:0 6px 16px rgba(37,99,235,.08);border-radius:16px;padding:10px 11px;gap:9px;}
+.compra-pago__ico{width:38px;height:38px;border-radius:12px;font-size:16px;box-shadow:0 4px 10px rgba(15,23,42,.08);}
+.compra-pago__txt{font-size:11px;line-height:1.3;}
+.compra-pago__txt b{display:inline-block;font-size:13px;}
+.compra-pago__btn{background:#fff;border:1px solid #BFDBFE;box-shadow:0 2px 6px rgba(15,23,42,.06);padding:7px 11px;font-size:10px;}
+.compra-pago__btn:hover{background:var(--brand);color:#fff;}
+/* ================================================================
+   NAVEGACIÓN · salida/entrada iOS
+   ================================================================ */
+.view{opacity:0;transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .32s ease,visibility .32s;}
+.view.active{opacity:1;}
+.view.is-closing{opacity:0;visibility:visible;transform:translateX(100%);pointer-events:none;}
+.view__topbar{transition:background .2s ease;}
+.view__back{border:1px solid rgba(15,23,42,.04);}
+.btn,.icon-btn,.balance-card__scan-btn,.history-card,.metodo-btn{ -webkit-tap-highlight-color:transparent; }
+.btn:active,.icon-btn:active,.balance-card__scan-btn:active{transform:scale(.96);}
+.sale-success__store{font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--brand);margin-top:8px;animation:successFade .5s .32s both;}
+
+/* Ajuste de la animación del check para que no pierda su posición */
+.sale-success__ring{--rx:30px;--ry:-20px;transform:translate(var(--rx),var(--ry));animation:successPopRing .65s var(--ease-spring) both;}
+@keyframes successPopRing{0%{opacity:0;transform:translate(var(--rx),var(--ry)) scale(.4);}70%{opacity:1;transform:translate(var(--rx),var(--ry)) scale(1.08);}100%{opacity:1;transform:translate(var(--rx),var(--ry)) scale(1);}}
+@media (max-width:430px){.sale-success__ring{--rx:24px;--ry:-16px;}}</style>
 <script>
 (function () {
   var box = document.getElementById('mpRepair');
@@ -2898,7 +3004,6 @@ img, svg, video, canvas { max-width: 100%; }
       <div class="balance-card__label">
         <i class="fa-solid fa-receipt"></i> Total de tu compra
       </div>
-      <div class="balance-card__badge" id="balanceBadge">Vacío</div>
       <div class="balance-marca" aria-hidden="true">
         <b>Zuma</b>
         <span>Luciano Mendoza</span>
@@ -2908,14 +3013,6 @@ img, svg, video, canvas { max-width: 100%; }
       <sup>$</sup>0
     </div>
     <div class="balance-card__footer" id="balanceFooter">
-      <span class="balance-card__stat" id="balanceItemsStat">
-        <i class="fa-solid fa-basket-shopping"></i>
-        <span id="balanceItems">0 productos</span>
-      </span>
-      <span class="balance-card__stat balance-card__stat--saving" id="balanceSaving" style="display:none;">
-        <i class="fa-solid fa-piggy-bank"></i>
-        <span id="balanceSavingValue">$0</span>
-      </span>
       <button class="balance-card__scan-btn" id="balanceScanBtn" type="button">
         <i class="fa-solid fa-qrcode"></i>
         <span>Escanear</span>
@@ -2946,8 +3043,8 @@ img, svg, video, canvas { max-width: 100%; }
 <div class="bottom-bar hidden" id="bottomBar">
   <div class="bottom-bar__inner">
     <button class="btn btn--primary btn--lg bottom-bar__btn" id="payBtn" type="button">
-      <i class="fa-solid fa-cash-register"></i>
-      Ir a caja <span id="payBtnAmount"></span>
+      <i class="fa-solid fa-bag-shopping"></i>
+      Comprar <span id="payBtnAmount"></span>
     </button>
   </div>
 </div>
@@ -3317,7 +3414,7 @@ img, svg, video, canvas { max-width: 100%; }
   <div class="saving-card">
     <div class="saving-card__spinner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
     <div class="saving-card__title">Guardando tu compra</div>
-    <div class="saving-card__subtitle" id="savingSubtitle">Enviando venta al servidor…</div>
+    <div class="saving-card__subtitle" id="savingSubtitle">Confirmando tu compra…</div>
     <div class="saving-card__steps">
       <div class="saving-step active" id="step1">
         <div class="saving-step__icon"><i class="fa-solid fa-arrow-up"></i></div>
@@ -3338,11 +3435,23 @@ img, svg, video, canvas { max-width: 100%; }
 <!-- ANIMACIÓN DE COMPRA CONFIRMADA -->
 <div class="sale-success" id="saleSuccess">
   <div class="sale-success__box">
-    <div class="sale-success__ring"><i class="fa-solid fa-check"></i></div>
+    <div class="sale-success__illustration">
+      <div class="sale-success__glow"></div>
+      <div class="sale-success__receipt">
+        <span class="sale-success__r-line"></span>
+        <span class="sale-success__r-line sale-success__r-line--short"></span>
+        <span class="sale-success__r-total"></span>
+      </div>
+      <div class="sale-success__ring"><i class="fa-solid fa-check"></i></div>
+      <i class="fa-solid fa-star sale-success__star sale-success__star--1"></i>
+      <i class="fa-solid fa-star sale-success__star sale-success__star--2"></i>
+      <i class="fa-solid fa-circle sale-success__star sale-success__star--3"></i>
+    </div>
     <div class="sale-success__title">¡Compra confirmada!</div>
     <div class="sale-success__sub">La cajera ya la registró</div>
+    <div class="sale-success__store" id="saleSuccessStore"></div>
     <div class="sale-success__amount" id="saleSuccessAmount">$0</div>
-    <div class="sale-success__id" id="saleSuccessId">—</div>
+    <div class="sale-success__note"><i class="fa-solid fa-shield-halved"></i> Mostrala al control en la salida</div>
   </div>
 </div>
 
@@ -4012,42 +4121,67 @@ const Nav = (() => {
     const el = document.getElementById('view-' + name);
     if (!el) return;
     soloUna(name);
+    el.classList.remove('is-closing');
     el.classList.add('active');
     document.body.classList.add('no-scroll');
     stack.push(name);
     try { history.pushState({ view: name }, ''); } catch {}
     el.scrollTop = 0;
+    try { if (navigator.vibrate) navigator.vibrate(7); } catch (e) {}
     if (name === 'scanner') setTimeout(() => { try { Scanner.autoStart(); } catch (e) {} }, 280);
   }
-  /* Cierra la vista de arriba (lo usa tanto el botón de la app como el del teléfono) */
+  /* Cierra la vista de arriba con una salida estilo iOS (el gesto/atrás del teléfono
+     y el botón de la app usan exactamente el mismo recorrido). */
   function cerrarArriba() {
     if (stack.length <= 1) return;
     const cur = stack.pop();
     const el = document.getElementById('view-' + cur);
-    if (el) el.classList.remove('active');
+    const prev = stack[stack.length - 1];
+    const elPrev = prev && prev !== 'main' ? document.getElementById('view-' + prev) : null;
     if (cur === 'scanner') { try { Scanner.stop(); } catch (e) {} }
     if (cur === 'qrventa') { try { Cart.abandonSale(); } catch (e) {} }
     if (cur === 'payment') { try { PinScan.stop(); } catch (e) {} }
-    const prev = stack[stack.length - 1];
-    if (prev === 'main') {
-      document.body.classList.remove('no-scroll');
-    } else {
-      const elPrev = document.getElementById('view-' + prev);
-      if (elPrev) { elPrev.classList.add('active'); elPrev.scrollTop = 0; }
+    if (elPrev) {
+      elPrev.classList.remove('is-closing');
+      elPrev.classList.add('active');
+      elPrev.scrollTop = 0;
     }
+    if (!el) {
+      if (prev === 'main') document.body.classList.remove('no-scroll');
+      return;
+    }
+    el.classList.add('is-closing');
+    el.classList.remove('active');
+    try { if (navigator.vibrate) navigator.vibrate(5); } catch (e) {}
+    setTimeout(function () {
+      el.classList.remove('is-closing', 'active');
+      if (stack.length <= 1) document.body.classList.remove('no-scroll');
+    }, 430);
   }
 
-  /* Atrás: pasa por el historial del navegador, así funciona también el botón del teléfono */
+  /* Atrás: usa el historial del navegador para que el gesto del teléfono
+     haga exactamente lo mismo. Si el navegador no dispara el evento,
+     cerramos igual la vista para que el botón nunca quede muerto. */
+  let saltarPop = false;
   function back() {
     if (stack.length <= 1) return;
-    try { history.back(); } catch (e) { cerrarArriba(); }
+    let popped = false;
+    const onPop = function () { popped = true; };
+    window.addEventListener('popstate', onPop, { once: true });
+    try { history.back(); } catch (e) { popped = false; }
+    setTimeout(function () {
+      window.removeEventListener('popstate', onPop);
+      if (popped) return;
+      saltarPop = true;
+      cerrarArriba();
+    }, 360);
   }
 
   /* Volver al inicio de una: cierra todas las vistas abiertas */
   function home() {
     const extra = stack.length - 1;
     while (stack.length > 1) { stack.pop(); }
-    document.querySelectorAll('.view.active').forEach(function (v) { v.classList.remove('active'); });
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active', 'is-closing'); });
     document.body.classList.remove('no-scroll');
     try {
       if (extra > 0) history.go(-extra);
@@ -4057,11 +4191,30 @@ const Nav = (() => {
 
   function init() {
     try { history.replaceState({ view: 'main' }, ''); } catch {}
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch {}
     window.addEventListener('popstate', function () {
+      /* Si el navegador no disparó el evento a tiempo, el fallback ya cerró la vista. */
+      if (saltarPop) { saltarPop = false; return; }
       /* Si el menú lateral está abierto, el "atrás" lo cierra a él */
       try { if (window.Menu && window.Menu.alVolver()) return; } catch (e) {}
       cerrarArriba();
     });
+
+    /* Gesto de volver desde el borde izquierdo, como en iOS. */
+    var touchStart = null;
+    document.addEventListener('touchstart', function (e) {
+      if (stack.length <= 1 || !e.touches || e.touches.length !== 1) { touchStart = null; return; }
+      var t = e.touches[0];
+      touchStart = t.clientX <= 26 ? { x: t.clientX, y: t.clientY } : null;
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (!touchStart || !e.changedTouches || !e.changedTouches.length) { touchStart = null; return; }
+      var t = e.changedTouches[0];
+      var dx = t.clientX - touchStart.x;
+      var dy = Math.abs(t.clientY - touchStart.y);
+      touchStart = null;
+      if (dx > 74 && dy < 55) back();
+    }, { passive: true });
   }
   return { go, back, home, init, getStack: () => stack.slice() };
 })();
@@ -4857,7 +5010,7 @@ async function bootTenant() {
   try {
     await ZumaTenant.connect(tenant.id);
   } catch (e) {
-    showSuperGate(e.message || 'No pudimos conectar con la base del súper.');
+    showSuperGate(e.message || 'No pudimos conectar con el súper.');
     return null;
   }
   USER_KEY = 'zuma_global_user';
@@ -5419,31 +5572,10 @@ const App = (() => {
     const card = document.getElementById('balanceCard');
     if (card) card.classList.toggle('balance-card--empty', cart.length === 0);
 
-    const badge = document.getElementById('balanceBadge');
-    if (badge) badge.textContent = distintos === 0 ? 'Vacío' : (distintos + ' ' + (distintos === 1 ? 'producto' : 'productos'));
-
     const amountEl = document.getElementById('balanceAmount');
     if (amountEl) amountEl.innerHTML = '<sup>$</sup>' + Math.round(tot.totalFinal).toLocaleString('es-AR');
 
-    /* En la tarjeta del total se cuentan los productos DISTINTOS, no las unidades */
-    const itemsEl = document.getElementById('balanceItems');
-    if (itemsEl) {
-      itemsEl.textContent = distintos === 0
-        ? '0 productos'
-        : (distintos + ' ' + (distintos === 1 ? 'producto distinto' : 'productos distintos'));
-    }
-
-    const savingEl = document.getElementById('balanceSaving');
-    if (savingEl) {
-      if (tot.savings > 0) {
-        savingEl.style.display = '';
-        document.getElementById('balanceSavingValue').textContent = 'Ahorrás ' + formatPrice(tot.savings);
-      } else {
-        savingEl.style.display = 'none';
-      }
-    }
-
-    /* El contador de la sección también cuenta filas (= productos distintos) */
+    /* El contador de la sección cuenta productos distintos. */
     const countEl = document.getElementById('sectionCount');
     if (countEl) countEl.textContent = distintos;
 
@@ -5582,43 +5714,55 @@ const App = (() => {
 
     const cards = history.map((compra, idx) => {
       const f = new Date(compra.fecha);
-      const fecha = isNaN(f) ? '—' : f.toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+      const ok = !isNaN(f);
+      const dia = ok ? String(f.getDate()).padStart(2, '0') : '—';
+      const mes = ok ? f.toLocaleDateString('es-AR', { month: 'short' }).replace('.', '') : '';
+      const hora = ok ? f.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) : '';
       const nProd = (compra.items || []).length;
       const cant = (compra.items || []).reduce((s, i) => s + num(i.cantidad || i.qty), 0);
-      const nro = str(compra.numero || compra.id);
       const mp = str(compra.metodoPago || (compra.pago && compra.pago.metodo));
+      const nombres = (compra.items || []).slice(0, 2)
+        .map(i => str(i.nombre || i.name)).filter(Boolean).join(', ');
       return (
-        '<div class="history-card" onclick="App.openHistoryDetail(' + idx + ')">' +
+        '<article class="history-card" style="--i:' + idx + ';" onclick="App.openHistoryDetail(' + idx + ')">' +
+          '<div class="history-card__day"><b>' + dia + '</b><span>' + escapeHtml(mes) + '</span></div>' +
           '<div class="history-card__info">' +
-            '<div class="history-card__date"><i class="fa-regular fa-calendar"></i> ' + fecha +
-              (nro ? ' <span style="color:var(--text-tertiary);">· ' + escapeHtml(nro) + '</span>' : '') +
+            '<div class="history-card__top">' +
+              '<span class="history-card__store"><i class="fa-solid fa-store"></i> ' +
+                escapeHtml(compra.superNombre || (currentTenant && currentTenant.nombre) || 'Súper') + '</span>' +
+              '<span class="history-card__amount">' + formatPrice(compra.total) + '</span>' +
             '</div>' +
-            '<div class="history-card__summary">' + formatPrice(compra.total) +
-              ' <small>' + nProd + (nProd === 1 ? ' producto' : ' productos') + ' · ' + cant + ' u.' +
-                (mp ? ' · ' + escapeHtml(metodoLabel(mp)) : '') +
-                (compra.cajera ? ' · ' + escapeHtml(compra.cajera) : '') + '</small>' +
+            '<div class="history-card__meta">' +
+              (mp ? '<span><i class="fa-solid ' + ((METODOS_PAGO[mp] && METODOS_PAGO[mp].icon) || 'fa-wallet') + '"></i> ' + escapeHtml(metodoLabel(mp)) + '</span>' : '') +
+              '<span><i class="fa-solid fa-basket-shopping"></i> ' + nProd + (nProd === 1 ? ' producto' : ' productos') + '</span>' +
+              (hora ? '<span><i class="fa-regular fa-clock"></i> ' + hora + '</span>' : '') +
             '</div>' +
-            '<div class="history-card__super"><i class="fa-solid fa-store"></i> ' +
-              escapeHtml(compra.superNombre || (currentTenant && currentTenant.nombre) || 'Súper') + '</div>' +
+            (nombres ? '<div class="history-card__items">' + escapeHtml(nombres) + (nProd > 2 ? ' +' + (nProd - 2) : '') + '</div>' : '') +
           '</div>' +
           '<button class="history-card__del" type="button" onclick="event.stopPropagation();App.deleteHistory(' + idx + ')" aria-label="Eliminar">' +
             '<i class="fa-solid fa-trash-can"></i>' +
           '</button>' +
-        '</div>'
+          '<i class="fa-solid fa-chevron-right history-card__chev"></i>' +
+        '</article>'
       );
     }).join('');
 
     c.innerHTML =
       '<div class="hist-wrap">' +
-        '<div class="hist-resumen">' +
-          '<div class="hist-resumen__item"><span>Compras</span><b>' + history.length + '</b></div>' +
-          '<div class="hist-resumen__item"><span>Gastado</span><b>' + formatPrice(totalGastado) + '</b></div>' +
-          '<div class="hist-resumen__item"><span>Unidades</span><b>' + unidades + '</b></div>' +
+        '<div class="hist-hero">' +
+          '<div class="hist-hero__art"><i class="fa-solid fa-receipt"></i><span></span></div>' +
+          '<div class="hist-hero__txt">' +
+            '<span class="kicker">Tus compras</span>' +
+            '<h2>Historial</h2>' +
+            '<p>' + history.length + (history.length === 1 ? ' compra guardada' : ' compras guardadas') + '</p>' +
+          '</div>' +
+          '<div class="hist-hero__total">' +
+            '<span>Total gastado</span>' +
+            '<b>' + formatPrice(totalGastado) + '</b>' +
+            '<small>' + unidades + (unidades === 1 ? ' unidad' : ' unidades') + '</small>' +
+          '</div>' +
         '</div>' +
-        '<div class="hist-nota">' +
-          '<i class="fa-solid fa-cloud"></i>' +
-          '<span>Estas compras están guardadas en <b>tu cuenta</b>: las ves desde cualquier teléfono y también aparecen en el panel del súper.</span>' +
-        '</div>' +
+        '<div class="hist-hint"><i class="fa-solid fa-hand-pointer"></i> Tocá una compra para ver el detalle</div>' +
         '<div class="history-list">' + cards + '</div>' +
       '</div>';
   }
@@ -6168,10 +6312,18 @@ const Cart = (() => {
     const cuantos = cart.length;
     c.innerHTML =
       '<div class="metodo-wrap">' +
-        '<div class="control-note">' +
-          '<i class="fa-solid fa-wallet"></i>' +
-          '<span><b>¿Cómo vas a pagar?</b><br>' +
-          'Elegí el método y después revisás el resumen de compra.</span>' +
+        '<div class="pay-hero">' +
+          '<div class="pay-hero__art" aria-hidden="true">' +
+            '<div class="pay-hero__wallet"><i class="fa-solid fa-wallet"></i></div>' +
+            '<div class="pay-hero__card pay-hero__card--one"><i class="fa-solid fa-credit-card"></i></div>' +
+            '<div class="pay-hero__card pay-hero__card--two"><i class="fa-solid fa-money-bill-wave"></i></div>' +
+            '<div class="pay-hero__spark"><i class="fa-solid fa-star"></i></div>' +
+          '</div>' +
+          '<div class="pay-hero__txt">' +
+            '<span class="kicker">Pago</span>' +
+            '<h2>¿Cómo querés pagar?</h2>' +
+            '<p>Elegí una opción y seguimos con tu compra.</p>' +
+          '</div>' +
         '</div>' +
 
         '<div class="metodo-total">' +
@@ -6185,18 +6337,19 @@ const Cart = (() => {
         '<div class="metodo-list">' +
           Object.keys(METODOS_PAGO).map(function (k) {
             const m = METODOS_PAGO[k];
-            return '<button class="metodo-btn' + (metodoPago === k ? ' is-on' : '') + '" type="button" onclick="Cart.elegirMetodo(\'' + k + '\')">' +
+            const on = metodoPago === k;
+            return '<button class="metodo-btn' + (on ? ' is-on' : '') + '" type="button" onclick="Cart.elegirMetodo(\'' + k + '\')">' +
               '<span class="metodo-btn__ico" style="background:' + m.bg + ';color:' + m.color + '"><i class="fa-solid ' + m.icon + '"></i></span>' +
               '<span class="metodo-btn__txt">' +
                 '<span class="metodo-btn__name">' + m.label + '</span>' +
                 '<span class="metodo-btn__sub">' + m.sub + '</span>' +
               '</span>' +
-              '<i class="fa-solid fa-chevron-right metodo-btn__chev"></i>' +
+              '<span class="metodo-btn__check"><i class="fa-solid fa-check"></i></span>' +
             '</button>';
           }).join('') +
         '</div>' +
 
-        '<p class="metodo-nota">Podés cambiarlo después, en el resumen de compra.</p>' +
+        '<p class="metodo-nota"><i class="fa-solid fa-shield-halved"></i> Podés cambiarlo después, antes de confirmar.</p>' +
       '</div>';
   }
 
@@ -6296,7 +6449,7 @@ const Cart = (() => {
         '<div class="qrventa-card">' +
           '<img src="' + buildQRImageUrl(codigo, 340) + '" alt="Venta ' + escapeHtml(codigo) + '">' +
           '<div class="codigo-barra">' + escapeHtml(codigo) +
-            '<small>ID único de la venta</small>' +
+            '<small>Código de tu compra</small>' +
           '</div>' +
           '<div class="qrventa-total"><span>Total</span><b>' + formatPrice(sale.total) + '</b></div>' +
           '<div class="qrventa-total qrventa-total--pago"><span>Pago</span><b>' + escapeHtml(metodoLabel(metodoPago)) + '</b></div>' +
@@ -6525,9 +6678,9 @@ const Cart = (() => {
     const box = document.getElementById('saleSuccess');
     if (!box) return;
     const amount = document.getElementById('saleSuccessAmount');
-    const id = document.getElementById('saleSuccessId');
+    const store = document.getElementById('saleSuccessStore');
     if (amount) amount.textContent = formatPrice(sale.total);
-    if (id) id.textContent = sale.id || '';
+    if (store) store.textContent = (currentTenant && currentTenant.nombre) || 'La cajera ya la registró';
     box.querySelectorAll('.sale-success__spark').forEach(s => s.remove());
     const colors = ['#2563EB', '#60A5FA', '#16A34A', '#F59E0B', '#7C3AED', '#0891B2'];
     for (let i = 0; i < 22; i++) {
@@ -6592,7 +6745,7 @@ const Cart = (() => {
         '<div class="control-note">' +
           '<i class="fa-solid fa-clipboard-check"></i>' +
           '<span><b>Revisá tu lista</b><br>' +
-          'Al continuar se genera el <b>ID único de la venta</b> y el QR que escanea la cajera.</span>' +
+          'Si está todo bien, seguí para mostrar el código en la caja.</span>' +
         '</div>' +
         '<div class="receipt">' +
           '<div class="receipt__header">' +
@@ -6611,18 +6764,10 @@ const Cart = (() => {
             '<div class="receipt__line receipt__line--total"><span>Total</span><span>' + formatPrice(tot.totalFinal) + '</span></div>' +
           '</div>' +
         '</div>' +
-        '<div class="control-caja">' +
-          '<div class="control-caja__title"><i class="fa-solid fa-route"></i> Cómo sigue</div>' +
-          '<div class="control-caja__row">' +
-            '<div class="control-caja__item"><span>1. Generás</span><b>ID + QR</b></div>' +
-            '<div class="control-caja__item"><span>2. La cajera</span><b>Escanea y confirma</b></div>' +
-          '</div>' +
-          '<div class="control-caja__hint">Cuando la cajera confirma, tu app se actualiza sola y muestra el comprobante.</div>' +
-        '</div>' +
         '<div class="checkout-actions">' +
           '<button class="btn btn--secondary btn--lg" type="button" onclick="Nav.back()"><i class="fa-solid fa-arrow-left"></i> Seguir comprando</button>' +
           '<button class="btn btn--primary btn--lg" type="button" style="flex:1.3;" onclick="Cart.goToQrVenta()">' +
-            '<i class="fa-solid fa-qrcode"></i> Generar código' +
+            '<i class="fa-solid fa-qrcode"></i> Mostrar código' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -6982,7 +7127,7 @@ const Cart = (() => {
       if (i === 0) el.classList.add('active');
     });
     const sub = document.getElementById('savingSubtitle');
-    if (sub) { sub.textContent = 'Enviando venta al servidor…'; sub.style.opacity = '1'; }
+    if (sub) { sub.textContent = 'Confirmando tu compra…'; sub.style.opacity = '1'; }
     ov.classList.add('active');
   }
   function hideSavingOverlay() {
@@ -7119,7 +7264,7 @@ function camaraErrorHumano(err) {
   const porHttp = (location.protocol === 'http:' || location.protocol === 'file:') &&
                   !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if (porHttp || (typeof window.isSecureContext === 'boolean' && !window.isSecureContext)) {
-    return 'La cámara necesita HTTPS. Abrí la página con https:// (o en localhost), no como archivo ni por http://';
+    return 'No pudimos abrir la cámara. Revisá los permisos del teléfono.';
   }
   if (typeof Html5Qrcode === 'undefined') {
     return 'No cargó la librería del escáner (revisá la conexión) o usá el código a mano.';
