@@ -2635,6 +2635,62 @@ input:focus-visible, button:focus-visible {
   .mp-repair__btn:active{transform:scale(.98);}
   .mp-repair__btn--ghost{background:#fff;color:#1D1D1F;border:1.5px solid #D6D6DE;}
   .mp-repair__hint{font-size:11.5px;color:#9A9AA2;margin:8px 0 0;line-height:1.4;}
+
+/* ================================================================
+   AJUSTES FINALES · celular (cliente)
+   ================================================================ */
+@media (max-width:430px) {
+  .app-header__inner { gap:8px; }
+  .app-header__super { max-width:112px; padding:5px 7px; border-radius:9px; }
+  .app-header__super b { font-size:9.5px; }
+  .app-header__actions { gap:4px; }
+  .icon-btn { width:35px; height:35px; font-size:14px; }
+  .page { padding-left:calc(12px + var(--safe-left)); padding-right:calc(12px + var(--safe-right)); }
+  .view__body { padding-left:0; padding-right:0; }
+  .control-wrap, .salida-wrap { padding-left:12px; padding-right:12px; }
+  .checkout-container, .qrventa-wrap, .complete-view { padding-left:12px; padding-right:12px; }
+  .auth-tabs__btn { font-size:11px; padding:10px 6px; gap:5px; }
+  .modal__card { padding:22px 16px 18px; }
+  .sale-wait { padding:10px; gap:8px; align-items:flex-start; }
+  .sale-wait__pulse { width:30px; height:30px; }
+  .sale-wait__live { display:none; }
+  .sale-wait__txt b { font-size:12px; }
+  .sale-wait__txt span { font-size:10px; }
+  .qrventa-card { padding:13px; }
+  .qrventa-card img { width:100%; height:auto; max-width:300px; }
+  .receipt__super { font-size:9px; }
+  .exit-slip__super { font-size:9px; }
+  .history-card__super { font-size:9.5px; }
+  .bottom-bar { padding-left:calc(12px + var(--safe-left)); padding-right:calc(12px + var(--safe-right)); }
+}
+@media (max-width:360px) {
+  .app-header__super { max-width:92px; }
+  .app-header__super b { font-size:8.5px; }
+  .app-header__brand h1 { font-size:13px; }
+  .icon-btn { width:32px; height:32px; font-size:13px; }
+  .auth-tabs__btn { font-size:10px; }
+  .btn { font-size:13px; padding:12px 14px; }
+}
+
+/* Evita el scroll horizontal por las vistas que esperan fuera de pantalla */
+html, body { overflow-x: hidden; max-width: 100vw; }
+.view { max-width: 100vw; }
+
+/* ================================================================
+   Sin zoom accidental + ajuste de pantallas
+   ================================================================ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { touch-action: manipulation; }
+button, a, input, select, textarea { touch-action: manipulation; }
+img, svg, video, canvas { max-width: 100%; }
+@media (max-width: 600px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+.salida-qr{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--border-light);border-radius:var(--r-lg);padding:12px;margin-bottom:14px;}
+.salida-qr img{width:220px;height:220px;max-width:70vw;max-height:70vw;display:block;border-radius:6px;}
+.salida-qr div{font-size:10.5px;font-weight:800;color:var(--text-secondary);display:flex;align-items:center;gap:5px;text-align:center;}
+.salida-qr i{color:var(--brand);}
 </style>
 <script>
 (function () {
@@ -7456,58 +7512,3 @@ window.addEventListener('beforeunload', (e) => {
 
 </body>
 </html>
-/* ================================================================
-   AJUSTES FINALES · celular (cliente)
-   ================================================================ */
-@media (max-width:430px) {
-  .app-header__inner { gap:8px; }
-  .app-header__super { max-width:112px; padding:5px 7px; border-radius:9px; }
-  .app-header__super b { font-size:9.5px; }
-  .app-header__actions { gap:4px; }
-  .icon-btn { width:35px; height:35px; font-size:14px; }
-  .page { padding-left:calc(12px + var(--safe-left)); padding-right:calc(12px + var(--safe-right)); }
-  .view__body { padding-left:0; padding-right:0; }
-  .control-wrap, .salida-wrap { padding-left:12px; padding-right:12px; }
-  .checkout-container, .qrventa-wrap, .complete-view { padding-left:12px; padding-right:12px; }
-  .auth-tabs__btn { font-size:11px; padding:10px 6px; gap:5px; }
-  .modal__card { padding:22px 16px 18px; }
-  .sale-wait { padding:10px; gap:8px; align-items:flex-start; }
-  .sale-wait__pulse { width:30px; height:30px; }
-  .sale-wait__live { display:none; }
-  .sale-wait__txt b { font-size:12px; }
-  .sale-wait__txt span { font-size:10px; }
-  .qrventa-card { padding:13px; }
-  .qrventa-card img { width:100%; height:auto; max-width:300px; }
-  .receipt__super { font-size:9px; }
-  .exit-slip__super { font-size:9px; }
-  .history-card__super { font-size:9.5px; }
-  .bottom-bar { padding-left:calc(12px + var(--safe-left)); padding-right:calc(12px + var(--safe-right)); }
-}
-@media (max-width:360px) {
-  .app-header__super { max-width:92px; }
-  .app-header__super b { font-size:8.5px; }
-  .app-header__brand h1 { font-size:13px; }
-  .icon-btn { width:32px; height:32px; font-size:13px; }
-  .auth-tabs__btn { font-size:10px; }
-  .btn { font-size:13px; padding:12px 14px; }
-}
-
-/* Evita el scroll horizontal por las vistas que esperan fuera de pantalla */
-html, body { overflow-x: hidden; max-width: 100vw; }
-.view { max-width: 100vw; }
-
-/* ================================================================
-   Sin zoom accidental + ajuste de pantallas
-   ================================================================ */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { touch-action: manipulation; }
-button, a, input, select, textarea { touch-action: manipulation; }
-img, svg, video, canvas { max-width: 100%; }
-@media (max-width: 600px) {
-  input, select, textarea { font-size: 16px !important; }
-}
-
-.salida-qr{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--border-light);border-radius:var(--r-lg);padding:12px;margin-bottom:14px;}
-.salida-qr img{width:220px;height:220px;max-width:70vw;max-height:70vw;display:block;border-radius:6px;}
-.salida-qr div{font-size:10.5px;font-weight:800;color:var(--text-secondary);display:flex;align-items:center;gap:5px;text-align:center;}
-.salida-qr i{color:var(--brand);}
