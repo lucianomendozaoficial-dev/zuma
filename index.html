@@ -2797,7 +2797,26 @@ img, svg, video, canvas { max-width: 100%; }
 /* Ajuste de la animación del check para que no pierda su posición */
 .sale-success__ring{--rx:30px;--ry:-20px;transform:translate(var(--rx),var(--ry));animation:successPopRing .65s var(--ease-spring) both;}
 @keyframes successPopRing{0%{opacity:0;transform:translate(var(--rx),var(--ry)) scale(.4);}70%{opacity:1;transform:translate(var(--rx),var(--ry)) scale(1.08);}100%{opacity:1;transform:translate(var(--rx),var(--ry)) scale(1);}}
-@media (max-width:430px){.sale-success__ring{--rx:24px;--ry:-16px;}}</style>
+@media (max-width:430px){.sale-success__ring{--rx:24px;--ry:-16px;}}
+/* ================================================================
+   ANUNCIO EMERGENTE · app cliente
+   ================================================================ */
+.zuma-ann{position:fixed;left:12px;right:12px;top:calc(66px + var(--safe-top));z-index:100003;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .28s ease,transform .38s var(--ease-spring),visibility .28s;}
+.zuma-ann.is-open{opacity:1;visibility:visible;transform:none;}
+.zuma-ann.is-out{opacity:0;transform:translateY(-10px) scale(.98);visibility:visible;}
+.zuma-ann__card{width:100%;max-width:390px;position:relative;display:flex;align-items:center;gap:10px;background:var(--ann-bg);color:var(--ann-color);border-radius:18px;padding:13px 34px 13px 13px;box-shadow:0 16px 36px rgba(15,23,42,.28);pointer-events:auto;font-family:var(--ann-font),sans-serif;overflow:hidden;border:1px solid rgba(255,255,255,.16);}
+.zuma-ann__card::after{content:'';position:absolute;right:-30px;top:-42px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);}
+.zuma-ann__art{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.20);display:grid;place-items:center;font-size:19px;flex:none;position:relative;z-index:1;}
+.zuma-ann__copy{flex:1;min-width:0;position:relative;z-index:1;text-align:left;}
+.zuma-ann__copy b{display:block;font-size:15px;font-weight:900;line-height:1.18;letter-spacing:-.25px;}
+.zuma-ann__copy p{font-size:10.5px;font-weight:700;line-height:1.35;margin:3px 0 0;opacity:.9;}
+.zuma-ann__close{position:absolute;right:7px;top:7px;width:23px;height:23px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:var(--ann-color);display:grid;place-items:center;font-size:9px;cursor:pointer;z-index:2;}
+.zuma-ann__card.is-top{align-items:flex-start;}
+.zuma-ann__card.is-bottom{align-items:flex-end;}
+.zuma-ann__card.is-top .zuma-ann__copy{text-align:left;}
+.zuma-ann__card.is-bottom .zuma-ann__copy{text-align:left;}
+.zuma-ann__hint{position:absolute;bottom:6px;right:12px;font-size:7px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;opacity:.55;}
+@media (max-width:430px){.zuma-ann{top:calc(58px + var(--safe-top));left:8px;right:8px;}.zuma-ann__card{padding:11px 32px 11px 11px;border-radius:16px;}.zuma-ann__copy b{font-size:14px;}.zuma-ann__copy p{font-size:10px;}}</style>
 <script>
 (function () {
   var box = document.getElementById('mpRepair');
@@ -3454,6 +3473,9 @@ img, svg, video, canvas { max-width: 100%; }
     <div class="sale-success__note"><i class="fa-solid fa-shield-halved"></i> Mostrala al control en la salida</div>
   </div>
 </div>
+
+<!-- ANUNCIO / PROMO PARA CLIENTES -->
+<div class="zuma-ann" id="zumaAnn" aria-hidden="true"></div>
 
 <!-- TOASTS -->
 <div class="toast-wrap" id="toastWrap"></div>
@@ -5048,6 +5070,94 @@ function bindSuperGate() {
   if (idInput) idInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') go(); });
 }
 
+﻿/* ================================================================
+   ANUNCIOS DE LA APP · ventana emergente, una vez por día
+   ================================================================ */
+const ZUMA_ANN_TPL = {
+  sale:  { icon: 'fa-tag',      bg: 'linear-gradient(135deg,#FF6B35,#F43F5E)' },
+  fresh: { icon: 'fa-leaf',     bg: 'linear-gradient(135deg,#059669,#10B981)' },
+  new:   { icon: 'fa-sparkles', bg: 'linear-gradient(135deg,#2563EB,#7C3AED)' },
+  gift:  { icon: 'fa-gift',     bg: 'linear-gradient(135deg,#DB2777,#F59E0B)' },
+  simple:{ icon: 'fa-bullhorn', bg: 'linear-gradient(135deg,#F8FAFC,#E2E8F0)' },
+};
+const ZumaAnuncios = (() => {
+  let list = [];
+  let timer = null;
+  let cargado = false;
+  let intentos = 0;
+  function dia() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function activa(a) {
+    if (!a || a.activo === false) return false;
+    const now = new Date();
+    if (a.desde) { const d = new Date(a.desde + 'T00:00:00'); if (now < d) return false; }
+    if (a.hasta) { const h = new Date(a.hasta + 'T23:59:59'); if (now > h) return false; }
+    const dias = Array.isArray(a.dias) ? a.dias.map(String) : [];
+    return !dias.length || dias.indexOf(String(now.getDay())) > -1;
+  }
+  function visto(a) {
+    try { return localStorage.getItem('zuma_ann_' + a.id + '_' + dia()) === '1'; } catch (e) { return false; }
+  }
+  function marcar(a) {
+    try { localStorage.setItem('zuma_ann_' + a.id + '_' + dia(), '1'); } catch (e) {}
+  }
+  function dismiss() {
+    const box = document.getElementById('zumaAnn');
+    if (!box) return;
+    clearTimeout(timer);
+    box.classList.add('is-out');
+    box.classList.remove('is-open');
+    setTimeout(() => { box.classList.remove('is-out'); box.setAttribute('aria-hidden', 'true'); box.innerHTML = ''; }, 320);
+  }
+  function mostrar() {
+    if (!cargado) return;
+    if (typeof App === 'undefined' || !App.isRegistered()) {
+      if (intentos++ < 20) setTimeout(mostrar, 5000);
+      return;
+    }
+    if (document.querySelector('.view.active')) { setTimeout(mostrar, 7000); return; }
+    const a = list.filter(activa).find(x => !visto(x));
+    if (!a) return;
+    const t = ZUMA_ANN_TPL[a.plantilla] || ZUMA_ANN_TPL.sale;
+    const box = document.getElementById('zumaAnn');
+    if (!box) return;
+    marcar(a);
+    const pos = a.posicion === 'top' ? 'is-top' : a.posicion === 'bottom' ? 'is-bottom' : 'is-center';
+    const color = /^#[0-9a-f]{6}$/i.test(String(a.color || '')) ? a.color : '#2563EB';
+    const textColor = /^#[0-9a-f]{6}$/i.test(String(a.colorTexto || '')) ? a.colorTexto : '#FFFFFF';
+    const font = ['Inter','Georgia','Trebuchet MS','Courier New'].indexOf(a.fuente) > -1 ? a.fuente : 'Inter';
+    box.innerHTML = '<div class="zuma-ann__card ' + pos + '" style="--ann-bg:linear-gradient(135deg,' + color + ',rgba(15,23,42,.92));--ann-color:' + textColor + ';--ann-font:' + font + ';">' +
+      '<div class="zuma-ann__art"><i class="fa-solid ' + t.icon + '"></i></div>' +
+      '<div class="zuma-ann__copy"><b>' + escapeHtml(a.titulo || '') + '</b>' + (a.texto ? '<p>' + escapeHtml(a.texto) + '</p>' : '') + '</div>' +
+      '<button class="zuma-ann__close" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>' +
+      '<span class="zuma-ann__hint">Se cierra solo</span>' +
+    '</div>';
+    box.querySelector('.zuma-ann__close').addEventListener('click', dismiss);
+    box.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => box.classList.add('is-open'));
+    const seg = Math.max(4, Math.min(15, Number(a.duracion) || 7));
+    clearTimeout(timer);
+    timer = setTimeout(dismiss, seg * 1000);
+  }
+  async function cargar() {
+    if (cargado) return;
+    cargado = true;
+    try {
+      const data = await ZumaTenant.docGet('anuncios.json');
+      list = Array.isArray(data) ? data.filter(a => a && a.id) : [];
+    } catch (e) {
+      list = [];
+      console.warn('[Zuma] Anuncios:', e.message);
+    }
+    setTimeout(mostrar, 2200);
+  }
+  function mostrarPendiente() { setTimeout(mostrar, 1200); }
+  return { cargar, mostrarPendiente, dismiss };
+})();
+
+
 const App = (() => {
   function getUser() {
     try { const d = localStorage.getItem(USER_KEY); return d ? JSON.parse(d) : null; }
@@ -5305,6 +5415,7 @@ const App = (() => {
       saveUserLocal(res.profile);
       hideRegisterModal(true);
       showToast('¡Hola de nuevo, ' + (res.profile.nombre || 'cliente') + '!', 'success');
+      ZumaAnuncios.mostrarPendiente();
       runPendingAction();
     } catch (e) {
       console.error('[User] Error login:', e);
@@ -5400,6 +5511,7 @@ const App = (() => {
       saveUserLocal(res.profile);
       hideRegisterModal(true);
       showToast('¡Bienvenido, ' + res.profile.nombre + '!', 'success');
+      ZumaAnuncios.mostrarPendiente();
       runPendingAction();
     } catch (e) {
       console.error('[User] Error registro:', e);
@@ -5922,6 +6034,7 @@ function registrarSW() {
     await refreshCustomerSession();
     loadHistory();
     updateUserUI();
+    ZumaAnuncios.cargar();
     renderHome();
     hideLoading();
     setupEvents();
