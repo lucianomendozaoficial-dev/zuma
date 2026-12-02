@@ -4148,7 +4148,7 @@ const Nav = (() => {
     el.classList.add('active');
     document.body.classList.add('no-scroll');
     stack.push(name);
-    try { history.pushState({ view: name }, ''); } catch {}
+    try { window.history.pushState({ view: name }, ''); } catch {}
     el.scrollTop = 0;
     try { if (navigator.vibrate) navigator.vibrate(7); } catch (e) {}
     if (name === 'scanner') setTimeout(() => { try { Scanner.autoStart(); } catch (e) {} }, 280);
@@ -4191,7 +4191,7 @@ const Nav = (() => {
     let popped = false;
     const onPop = function () { popped = true; };
     window.addEventListener('popstate', onPop, { once: true });
-    try { history.back(); } catch (e) { popped = false; }
+    try { window.history.back(); } catch (e) { popped = false; }
     setTimeout(function () {
       window.removeEventListener('popstate', onPop);
       if (popped) return;
@@ -4207,20 +4207,43 @@ const Nav = (() => {
     document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active', 'is-closing'); });
     document.body.classList.remove('no-scroll');
     try {
-      if (extra > 0) history.go(-extra);
-      else history.replaceState({ view: 'main' }, '');
+      if (extra > 0) window.history.go(-extra);
+      else window.history.replaceState({ view: 'main' }, '');
     } catch (e) {}
   }
 
   function init() {
-    try { history.replaceState({ view: 'main' }, ''); } catch {}
+    try { window.history.replaceState({ view: 'main' }, ''); window.history.pushState({ view: 'main', guard: 1 }, ''); } catch {}
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch {}
-    window.addEventListener('popstate', function () {
+    window.addEventListener('popstate', function (e) {
       /* Si el navegador no disparó el evento a tiempo, el fallback ya cerró la vista. */
       if (saltarPop) { saltarPop = false; return; }
       /* Si el menú lateral está abierto, el "atrás" lo cierra a él */
-      try { if (window.Menu && window.Menu.alVolver()) return; } catch (e) {}
-      cerrarArriba();
+      try { if (window.Menu && window.Menu.alVolver()) return; } catch (e2) {}
+
+      const modal = document.querySelector('.modal.active');
+      const sheet = document.querySelector('#sheetOverlay.active');
+      if (modal || sheet) {
+        if (modal) modal.classList.remove('active');
+        if (sheet) sheet.classList.remove('active');
+        if (!document.querySelector('.modal.active') && !document.querySelector('#sheetOverlay.active')) {
+          document.body.classList.remove('no-scroll');
+        }
+        guardHistory();
+        return;
+      }
+
+      const target = e.state && e.state.view;
+      if (target) {
+        if (target === 'main') { cerrarHastaInicio(); return; }
+        if (stack.indexOf(target) > -1) {
+          while (stack[stack.length - 1] !== target) cerrarArriba();
+          return;
+        }
+      }
+      /* No hay un estado interno: nunca dejar que un gesto accidental cierre la app. */
+      if (stack.length > 1) cerrarArriba();
+      guardHistory();
     });
 
     /* Gesto de volver desde el borde izquierdo, como en iOS. */
@@ -4238,6 +4261,15 @@ const Nav = (() => {
       touchStart = null;
       if (dx > 74 && dy < 55) back();
     }, { passive: true });
+  }
+
+  function guardHistory() {
+    try { window.history.pushState({ view: 'main', guard: 1 }, ''); } catch (e) {}
+    try { showToast('Seguimos en Zuma. Usá el menú o el inicio para moverte.', 'info'); } catch (e) {}
+  }
+  function cerrarHastaInicio() {
+    while (stack.length > 1) cerrarArriba();
+    document.body.classList.remove('no-scroll');
   }
   return { go, back, home, init, getStack: () => stack.slice() };
 })();
@@ -4261,7 +4293,7 @@ const Menu = (() => {
     m.classList.add('abierto');
     m.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
-    try { history.pushState({ menu: 1 }, ''); } catch (e) {}
+    try { window.history.pushState({ menu: 1 }, ''); } catch (e) {}
     renderPerfil();
     preparar();
   }
@@ -4277,7 +4309,7 @@ const Menu = (() => {
     document.body.classList.remove('no-scroll');
     if (desdeBoton !== false) {
       ignorarPop = true;
-      try { history.back(); } catch (e) { ignorarPop = false; }
+      try { window.history.back(); } catch (e) { ignorarPop = false; }
     }
   }
 
@@ -5323,6 +5355,10 @@ const App = (() => {
   function clearDatePicker() { DatePicker.clear(); }
   function confirmDatePicker() { DatePicker.confirm(); }
 
+  function pushModalHistory(name) {
+    try { window.history.pushState({ zumaModal: name, view: 'main' }, ''); } catch (e) {}
+  }
+
   function showAuthModal(mode = 'login') {
     const modal = document.getElementById('registerModal');
     if (!modal) return;
@@ -5529,6 +5565,7 @@ const App = (() => {
   function showUserModal() {
     const u = getUser();
     if (!u) return;
+    pushModalHistory('user');
     const compras = u.compras || 0;
     const totalGastado = u.totalGastado || 0;
     const nacimiento = u.nacimiento ? (function () {
@@ -5593,6 +5630,7 @@ const App = (() => {
   function showProfileEdit() {
     const u = getUser();
     if (!u) return;
+    pushModalHistory('profile');
     hideUserModal();
     profileDraftPhoto = u.foto || null;
     document.getElementById('pfNombre').value = u.nombre || '';
@@ -5884,6 +5922,7 @@ const App = (() => {
     loadHistory();
     const compra = history[index];
     if (!compra) return;
+    pushModalHistory('history-detail');
 
     const itemsRows = (compra.items || []).map(it => {
       const qty = it.cantidad || it.qty || 0;

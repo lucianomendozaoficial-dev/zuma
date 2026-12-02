@@ -10,7 +10,7 @@
      productos) tienen que ser siempre los reales.
    - Sólo se interceptan pedidos GET.
    ================================================================ */
-const VERSION = 'zuma-v54';
+const VERSION = 'zuma-v55';
 
 const SHELL = [
   './',
