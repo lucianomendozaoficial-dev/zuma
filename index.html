@@ -2587,7 +2587,7 @@ input:focus-visible, button:focus-visible {
     <p class="mp-repair__text" id="mpRepairText">Puede ser una copia vieja guardada en este dispositivo.</p>
     <button class="mp-repair__btn" type="button" id="mpRepairBtn">Reparar la app</button>
     <button class="mp-repair__btn mp-repair__btn--ghost" type="button" id="mpRepairRetry">Reintentar</button>
-    <p class="mp-repair__hint">Si sigue igual: desinstalá el ícono, abrí la dirección en el navegador y volvé a instalarla.</p>
+    <p class="mp-repair__hint">Si sigue igual, abrí la dirección directamente en el navegador.</p>
   </div>
 </div>
 <!-- ELECCIÓN DE SÚPER -->
@@ -2616,7 +2616,7 @@ input:focus-visible, button:focus-visible {
       </div>
     </div>
     <div class="super-gate__error" id="superGateError"></div>
-    <div class="super-gate__foot">Zuma · Mendoza Pay</div>
+    <div class="super-gate__foot">Zuma · Zuma Suite</div>
   </div>
 </div>
 
@@ -3872,6 +3872,7 @@ function aplicarOfertas() {
     if (p.precioBase) p.price = p.precioBase;
     const of = p.oferta;
     if (!of || of.activa === false) { p.ofertaActiva = null; return; }
+    if (of.stock !== null && of.stock !== undefined && num(of.stock) <= 0) { p.ofertaActiva = null; return; }
     const hasta = of.hasta ? new Date(of.hasta).getTime() : 0;
     if (hasta && hasta < ahora) { p.ofertaActiva = null; return; }   // venció
     const precio = num(of.precio);
