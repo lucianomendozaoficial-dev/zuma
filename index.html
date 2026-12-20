@@ -2590,33 +2590,15 @@ input:focus-visible, button:focus-visible {
     <p class="mp-repair__hint">Si sigue igual, abrí la dirección directamente en el navegador.</p>
   </div>
 </div>
-<!-- ELECCIÓN DE SÚPER -->
+<!-- ERROR DE CONEXIÓN -->
 <div class="super-gate" id="superGate" hidden>
   <div class="super-gate__card">
-    <div class="super-gate__logo"><i class="fa-solid fa-store"></i></div>
-    <h1 class="super-gate__title">¿En qué súper comprás?</h1>
-    <p class="super-gate__sub">Elegí tu súper por nombre o por ID. Queda guardado para las próximas compras y lo podés cambiar cuando quieras.</p>
-
-    <div class="super-gate__search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" id="superSearch" placeholder="Buscar súper por nombre o ciudad…" autocomplete="off">
-    </div>
-
-    <div class="super-list" id="superList"></div>
-    <div class="super-gate__empty" id="superEmpty" hidden>
-      <i class="fa-solid fa-store-slash"></i>
-      <div style="margin-top:6px;">No encontramos súpers activos. Probá con el ID que te dio el local.</div>
-    </div>
-
-    <div class="super-gate__manual">
-      <label for="superIdInput">¿No aparece? Poné el ID del súper</label>
-      <div class="super-gate__manual-row">
-        <input type="text" id="superIdInput" placeholder="Ej: S001" maxlength="12" autocomplete="off">
-        <button class="btn btn--primary" type="button" id="superIdBtn"><i class="fa-solid fa-arrow-right"></i> Usar ID</button>
-      </div>
-    </div>
+    <div class="super-gate__logo"><i class="fa-solid fa-plug-circle-xmark"></i></div>
+    <h1 class="super-gate__title">No pudimos abrir la app</h1>
+    <p class="super-gate__sub">Revisá la conexión y volvé a intentar.</p>
     <div class="super-gate__error" id="superGateError"></div>
-    <div class="super-gate__foot">Zuma · Zuma Suite</div>
+    <button class="btn btn--primary" type="button" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> Reintentar</button>
+    <div class="super-gate__foot">Zuma Suite</div>
   </div>
 </div>
 
@@ -2902,7 +2884,7 @@ img, svg, video, canvas { max-width: 100%; }
       <img src="logotipo.png" alt="" class="menu-panel__logo">
       <div style="min-width:0;">
         <div class="menu-panel__name">Zuma</div>
-        <div class="menu-panel__sub">Tu cuenta global</div>
+        <div class="menu-panel__sub">Tu cuenta Zuma</div>
       </div>
       <button class="menu-panel__close" type="button" aria-label="Cerrar menú" onclick="Menu.cerrar()">
         <i class="fa-solid fa-xmark"></i>
@@ -2913,7 +2895,7 @@ img, svg, video, canvas { max-width: 100%; }
       <div class="menu-perfil__avatar" id="menuPerfilAvatar">Z</div>
       <div class="menu-perfil__txt">
         <div class="menu-perfil__name" id="menuPerfilName">Ingresá a Zuma</div>
-        <div class="menu-perfil__sub" id="menuPerfilSub">Una sola cuenta para todos los súpers</div>
+        <div class="menu-perfil__sub" id="menuPerfilSub">Tu cuenta Zuma</div>
       </div>
       <button class="menu-perfil__edit" id="menuPerfilBtn" type="button" aria-label="Mi perfil">
         <i class="fa-solid fa-chevron-right"></i>
@@ -2929,17 +2911,12 @@ img, svg, video, canvas { max-width: 100%; }
       </button>
       <button class="menu-opcion" type="button" onclick="Menu.accion('historial')">
         <span class="menu-opcion__ico" style="background:#EEF2FF;color:#4F46E5"><i class="fa-solid fa-clock-rotate-left"></i></span>
-        <span class="menu-opcion__txt"><span>Mi historial</span><span class="menu-opcion__sub">Compras en todos los súpers</span></span>
+        <span class="menu-opcion__txt"><span>Mi historial</span><span class="menu-opcion__sub">Tus compras</span></span>
         <i class="fa-solid fa-chevron-right menu-opcion__chev"></i>
       </button>
       <button class="menu-opcion" type="button" onclick="Menu.accion('datos')">
         <span class="menu-opcion__ico" style="background:#F1F5F9;color:#475569"><i class="fa-solid fa-user"></i></span>
         <span class="menu-opcion__txt"><span>Mis datos</span><span class="menu-opcion__sub">Foto, contacto y preferencias</span></span>
-        <i class="fa-solid fa-chevron-right menu-opcion__chev"></i>
-      </button>
-      <button class="menu-opcion" type="button" onclick="Menu.accion('cambiar-super')">
-        <span class="menu-opcion__ico" style="background:#EFF6FF;color:#2563EB"><i class="fa-solid fa-store"></i></span>
-        <span class="menu-opcion__txt"><span>Cambiar súper</span><span class="menu-opcion__sub" id="menuSuperName">—</span></span>
         <i class="fa-solid fa-chevron-right menu-opcion__chev"></i>
       </button>
     </div>
@@ -2968,7 +2945,7 @@ img, svg, video, canvas { max-width: 100%; }
       <div class="menu-grupo__titulo">Sesión</div>
       <button class="menu-opcion" type="button" id="menuSessionBtn" onclick="Menu.sesionAccion()">
         <span class="menu-opcion__ico" style="background:#EFF6FF;color:#2563EB"><i class="fa-solid fa-right-to-bracket"></i></span>
-        <span class="menu-opcion__txt"><span id="menuSessionTxt">Iniciar sesión</span><span class="menu-opcion__sub" id="menuSessionSub">Tu cuenta global de Zuma</span></span>
+        <span class="menu-opcion__txt"><span id="menuSessionTxt">Iniciar sesión</span><span class="menu-opcion__sub" id="menuSessionSub">Tu cuenta Zuma</span></span>
         <i class="fa-solid fa-chevron-right menu-opcion__chev"></i>
       </button>
     </div>
@@ -2993,13 +2970,6 @@ img, svg, video, canvas { max-width: 100%; }
       <div class="app-header__brand">
         <h1>Zuma</h1>
         <span>Escaneá, evitá filas y pagá</span>
-      </div>
-    </div>
-    <div class="app-header__super" title="Súper actual">
-      <i class="fa-solid fa-store"></i>
-      <div>
-        <span>Comprando en</span>
-        <b id="headerSuperName">Super Mendoza</b>
       </div>
     </div>
     <div class="app-header__actions">
@@ -4336,8 +4306,7 @@ const Menu = (() => {
       if (cual === 'inicio') { Nav.home(); App.renderHome(); }
       else if (cual === 'historial') { App.renderHistory(); Nav.go('history'); }
       else if (cual === 'datos') { App.showUserModal(); }
-      else if (cual === 'cambiar-super') { showSuperGate(''); }
-    } catch (e) { console.warn('[Menú]', e); }
+      } catch (e) { console.warn('[Menú]', e); }
   }
 
   function renderPerfil() {
@@ -4355,16 +4324,16 @@ const Menu = (() => {
           : escapeHtml((((u.nombre || '')[0] || '') + ((u.apellido || '')[0] || '')).toUpperCase() || 'Z');
       }
       if (name) name.textContent = (u.nombre || 'Cliente') + ' ' + (u.apellido || '');
-      if (sub) sub.textContent = 'DNI ' + (u.dni || '—') + ' · Cuenta global';
+      if (sub) sub.textContent = 'DNI ' + (u.dni || '—') + ' · Cuenta Zuma';
       if (sessionTxt) sessionTxt.textContent = 'Cerrar sesión';
       if (sessionSub) sessionSub.textContent = 'Salir de tu cuenta en este dispositivo';
       if (sessionIco) sessionIco.className = 'fa-solid fa-right-from-bracket';
     } else {
       if (avatar) avatar.textContent = 'Z';
       if (name) name.textContent = 'Ingresá a Zuma';
-      if (sub) sub.textContent = 'Una sola cuenta para todos los súpers';
+      if (sub) sub.textContent = 'Tu cuenta Zuma';
       if (sessionTxt) sessionTxt.textContent = 'Iniciar sesión';
-      if (sessionSub) sessionSub.textContent = 'Tu cuenta global de Zuma';
+      if (sessionSub) sessionSub.textContent = 'Tu cuenta Zuma';
       if (sessionIco) sessionIco.className = 'fa-solid fa-right-to-bracket';
     }
   }
@@ -4974,64 +4943,16 @@ function migrateLegacyZumaStorage() {
 
 function renderSuperGate(reg, error) {
   const gate = document.getElementById('superGate');
-  const list = document.getElementById('superList');
-  const empty = document.getElementById('superEmpty');
   const err = document.getElementById('superGateError');
-  if (!gate || !list) return;
+  if (!gate) return;
   gate.hidden = false;
-  err.textContent = error || '';
-
-  const supers = (reg && reg.supers) ? reg.supers : [];
-  const q = (document.getElementById('superSearch').value || '').toLowerCase().trim();
-  const filtered = supers.filter(s => {
-    if (!q) return true;
-    return [s.nombre, s.id, s.ciudad].some(v => String(v || '').toLowerCase().includes(q));
-  });
-
-  if (!filtered.length) {
-    list.innerHTML = '';
-    empty.hidden = false;
-    return;
-  }
-  empty.hidden = true;
-  list.innerHTML = filtered.map(s => {
-    const off = String(s.estado || 'activo').toLowerCase() !== 'activo';
-    return '<button class="super-item' + (off ? ' is-off' : '') + '" type="button" data-super="' + escapeHtml(s.id) + '"' + (off ? ' disabled' : '') + '>' +
-      '<span class="super-item__logo">' + escapeHtml(String(s.nombre || '?').trim().charAt(0).toUpperCase() || 'S') + '</span>' +
-      '<span class="super-item__txt">' +
-        '<span class="super-item__name">' + escapeHtml(s.nombre || 'Sin nombre') + '</span>' +
-        '<span class="super-item__meta">' + escapeHtml(s.id) + (s.ciudad ? ' · ' + escapeHtml(s.ciudad) : '') + (off ? ' · Suspendido' : '') + '</span>' +
-      '</span>' +
-      (off ? '<i class="fa-solid fa-lock super-item__chev"></i>' : '<i class="fa-solid fa-chevron-right super-item__chev"></i>') +
-    '</button>';
-  }).join('');
-
-  list.querySelectorAll('[data-super]').forEach(btn => {
-    btn.addEventListener('click', () => selectSuper(btn.getAttribute('data-super')));
-  });
+  if (err) err.textContent = error || 'Revisá la conexión e intentá de nuevo.';
 }
 
 function showSuperGate(error) {
   const loading = document.getElementById('loadingScreen');
   if (loading) loading.classList.add('hidden');
-  const reg = ZumaTenant.cachedRegistry();
-  renderSuperGate(reg, error || '');
-  if (reg) return;
-  ZumaTenant.loadRegistry(true)
-    .then(r => renderSuperGate(r, error || ''))
-    .catch(e => renderSuperGate(null, e.message || 'No pudimos cargar la lista de súpers.'));
-}
-
-function selectSuper(id) {
-  const reg = ZumaTenant.cachedRegistry();
-  const tenant = reg ? ZumaTenant.getById(reg, id) : null;
-  if (!tenant) { showSuperGate('No encontramos el súper ' + id + '.'); return; }
-  if (String(tenant.estado || 'activo').toLowerCase() !== 'activo') {
-    showSuperGate('El súper ' + tenant.nombre + ' está suspendido.');
-    return;
-  }
-  ZumaTenant.setTenantId(tenant.id);
-  location.reload();
+  renderSuperGate(null, error || 'No pudimos conectar. Revisá la conexión.');
 }
 
 async function bootTenant() {
@@ -5041,7 +4962,7 @@ async function bootTenant() {
   } catch (e) {
     reg = ZumaTenant.cachedRegistry();
     if (!reg) {
-      showSuperGate('No pudimos cargar la lista de súpers. Revisá la conexión.');
+      showSuperGate('No pudimos abrir la app. Revisá la conexión.');
       return null;
     }
   }
@@ -5058,13 +4979,13 @@ async function bootTenant() {
     return null;
   }
   if (String(tenant.estado || 'activo').toLowerCase() !== 'activo') {
-    showSuperGate('El súper ' + tenant.nombre + ' está suspendido. Contactá al local.');
+    showSuperGate('No pudimos abrir la app. Volvé a intentar.');
     return null;
   }
   try {
     await ZumaTenant.connect(tenant.id);
   } catch (e) {
-    showSuperGate(e.message || 'No pudimos conectar con el súper.');
+    showSuperGate('No pudimos conectar. Revisá la conexión.');
     return null;
   }
   USER_KEY = 'zuma_global_user';
@@ -5074,35 +4995,10 @@ async function bootTenant() {
   currentTenant = tenant;
   const gate = document.getElementById('superGate');
   if (gate) gate.hidden = true;
-  const menuSuper = document.getElementById('menuSuperName');
-  if (menuSuper) menuSuper.textContent = tenant.nombre || tenant.id;
-  const headerSuper = document.getElementById('headerSuperName');
-  if (headerSuper) headerSuper.textContent = tenant.nombre || tenant.id;
   return tenant;
 }
 
-function bindSuperGate() {
-  if (window.__zumaGateBound) return;
-  window.__zumaGateBound = true;
-  const search = document.getElementById('superSearch');
-  if (search) {
-    search.addEventListener('input', () => {
-      const reg = ZumaTenant.cachedRegistry();
-      if (reg) renderSuperGate(reg, '');
-    });
-  }
-  const idBtn = document.getElementById('superIdBtn');
-  const idInput = document.getElementById('superIdInput');
-  const go = () => {
-    const id = (idInput && idInput.value || '').trim().toUpperCase();
-    if (!id) { showSuperGate('Escribí el ID del súper.'); return; }
-    selectSuper(id);
-  };
-  if (idBtn) idBtn.addEventListener('click', go);
-  if (idInput) idInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') go(); });
-}
-
-﻿/* ================================================================
+/* ================================================================
    ANUNCIOS DE LA APP · ventana emergente, una vez por día
    ================================================================ */
 const ZUMA_ANN_TPL = {
@@ -5243,11 +5139,6 @@ const App = (() => {
         btn.title = 'Iniciar sesión / Registrarse';
       }
     }
-    const menuSuper = document.getElementById('menuSuperName');
-    const tenant = ZumaTenant.current();
-    if (menuSuper && tenant) menuSuper.textContent = tenant.nombre || tenant.id;
-    const headerSuper = document.getElementById('headerSuperName');
-    if (headerSuper && tenant) headerSuper.textContent = tenant.nombre || tenant.id;
     try { if (typeof Menu !== 'undefined' && Menu.renderPerfil) Menu.renderPerfil(); } catch (e) {}
   }
 
@@ -5595,7 +5486,7 @@ const App = (() => {
           '<div class="perfil-hero__info">' +
             '<div class="perfil-hero__name">' + escapeHtml(str(u.nombre) + ' ' + str(u.apellido)) + '</div>' +
             '<div class="perfil-hero__dni">DNI ' + escapeHtml(u.dni || '—') + '</div>' +
-            '<span class="perfil-global-badge"><i class="fa-solid fa-globe"></i> Cuenta global Zuma</span>' +
+            '<span class="perfil-global-badge"><i class="fa-solid fa-user-shield"></i> Cuenta Zuma</span>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -5614,7 +5505,7 @@ const App = (() => {
         fila('fa-heart', 'Estado civil', u.estado_civil || 'No especificado', !u.estado_civil) +
         fila('fa-envelope', 'Email', u.email || 'No especificado', !u.email) +
       '</div>' +
-      '<div class="perfil-global-note"><i class="fa-solid fa-shield-halved"></i><span>Tu cuenta es única: no hace falta registrarte en cada súper. Las compras se guardan en tu historial global.</span></div>';
+      '<div class="perfil-global-note"><i class="fa-solid fa-shield-halved"></i><span>Tu cuenta guarda tus datos y tus compras.</span></div>';
 
     document.getElementById('userModal').classList.add('active');
     document.body.classList.add('no-scroll');
@@ -5879,7 +5770,7 @@ const App = (() => {
           '<div class="history-card__info">' +
             '<div class="history-card__top">' +
               '<span class="history-card__store"><i class="fa-solid fa-store"></i> ' +
-                escapeHtml(compra.superNombre || (currentTenant && currentTenant.nombre) || 'Súper') + '</span>' +
+                'Zuma Suite' + '</span>' +
               '<span class="history-card__amount">' + formatPrice(compra.total) + '</span>' +
             '</div>' +
             '<div class="history-card__meta">' +
@@ -5956,7 +5847,7 @@ const App = (() => {
         '<div class="receipt">' +
           '<div class="receipt__header">' +
             '<div class="receipt__brand">Zuma</div>' +
-            '<div class="receipt__super"><i class="fa-solid fa-store"></i> ' + escapeHtml(compra.superNombre || (currentTenant && currentTenant.nombre) || 'Súper') + '</div>' +
+            '<div class="receipt__super"><i class="fa-solid fa-store"></i> ' + 'Zuma Suite' + '</div>' +
             '<div class="receipt__date">' + escapeHtml(fechaTxt) + '</div>' +
           '</div>' +
           '<div class="receipt__items">' + itemsRows + '</div>' +
@@ -6063,8 +5954,7 @@ function registrarSW() {
 }
 
   async function init() {
-    bindSuperGate();
-    const tenant = await bootTenant();
+      const tenant = await bootTenant();
     if (!tenant) return;
 
     loadCart();
@@ -6605,7 +6495,7 @@ const Cart = (() => {
           '</div>' +
           '<div class="qrventa-total"><span>Total</span><b>' + formatPrice(sale.total) + '</b></div>' +
           '<div class="qrventa-total qrventa-total--pago"><span>Pago</span><b>' + escapeHtml(metodoLabel(metodoPago)) + '</b></div>' +
-          '<div class="qrventa-total qrventa-total--pago"><span>Súper</span><b>' + escapeHtml((currentTenant && currentTenant.nombre) || '—') + '</b></div>' +
+          
         '</div>' +
 
         '<div class="sale-wait" id="saleWaitStatus">' +
@@ -6814,7 +6704,7 @@ const Cart = (() => {
     const amount = document.getElementById('saleSuccessAmount');
     const store = document.getElementById('saleSuccessStore');
     if (amount) amount.textContent = formatPrice(sale.total);
-    if (store) store.textContent = (currentTenant && currentTenant.nombre) || 'La cajera ya la registró';
+    if (store) store.textContent = 'Zuma Suite';
     box.querySelectorAll('.sale-success__spark').forEach(s => s.remove());
     const colors = ['#2563EB', '#60A5FA', '#16A34A', '#F59E0B', '#7C3AED', '#0891B2'];
     for (let i = 0; i < 22; i++) {
@@ -6884,7 +6774,7 @@ const Cart = (() => {
         '<div class="receipt">' +
           '<div class="receipt__header">' +
             '<div class="receipt__brand">Zuma</div>' +
-            '<div class="receipt__super"><i class="fa-solid fa-store"></i> ' + escapeHtml((currentTenant && currentTenant.nombre) || 'Súper') + '</div>' +
+            '<div class="receipt__super"><i class="fa-solid fa-store"></i> ' + 'Zuma Suite' + '</div>' +
             '<div class="receipt__date">' + new Date(sale.fecha).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' }) + '</div>' +
           '</div>' +
           '<div class="receipt__items">' + rows + '</div>' +
@@ -7101,7 +6991,7 @@ const Cart = (() => {
         '<div class="receipt">' +
           '<div class="receipt__header">' +
             '<div class="receipt__brand">Zuma</div>' +
-            '<div class="receipt__super"><i class="fa-solid fa-store"></i> ' + escapeHtml((currentTenant && currentTenant.nombre) || 'Súper') + '</div>' +
+            '<div class="receipt__super"><i class="fa-solid fa-store"></i> ' + 'Zuma Suite' + '</div>' +
             '<div class="receipt__date">' + new Date(sale.fecha).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' }) + '</div>' +
           '</div>' +
           '<div class="receipt__items">' + rows + '</div>' +
@@ -7320,7 +7210,7 @@ const Cart = (() => {
           '<div class="exit-slip__header">' +
             '<div class="exit-slip__brand">Zuma</div>' +
             '<div class="exit-slip__label">Comprobante de compra</div>' +
-            '<div class="exit-slip__super"><i class="fa-solid fa-store"></i> ' + escapeHtml((currentTenant && currentTenant.nombre) || 'Súper') + '</div>' +
+            '<div class="exit-slip__super"><i class="fa-solid fa-store"></i> ' + 'Zuma Suite' + '</div>' +
           '</div>' +
           '<div class="exit-slip__meta">' +
             '<div class="exit-slip__meta-item">' +
