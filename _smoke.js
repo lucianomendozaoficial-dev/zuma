@@ -18,7 +18,7 @@ function check(name, cond, extra) { checks.push({ name, ok: !!cond, extra }); }
 
 /* ---------- 1. Scripts y conexión ---------- */
 check('incluye el helper de súpers', /src="tenant\.js/.test(html));
-check('incluye la configuración global', /src="global\.js/.test(html));
+check('funciona sin base global', !/src="global\.js/.test(html) && /zuma_customer_login_passwordless/.test(html));
 check('incluye Supabase', /@supabase\/supabase-js@2/.test(html));
 check('incluye el lector de QR', /html5-qrcode/.test(html));
 check('incluye el instalador PWA', /src="pwa\.js"/.test(html));
@@ -31,7 +31,7 @@ check('login por DNI', /id="loginDni"/.test(html));
 check('no pide contraseña al cliente', !/id="loginPassword"/.test(html) && !/id="regPassword"/.test(html) && !/id="recoverModal"/.test(html));
 ['regNombre', 'regApellido', 'regDni', 'regNacimiento', 'regCelular']
   .forEach(id => check('registro pide ' + id, new RegExp('id="' + id + '"').test(html)));
-check('el login manda nombre, apellido y DNI', /zuma_global_customer_login/.test(html) && /p_nombre:\s*nombre/.test(html) && /p_apellido:\s*apellido/.test(html));
+check('el login manda nombre, apellido y DNI', /zuma_customer_login_passwordless/.test(html) && /p_nombre:\s*nombre/.test(html) && /p_apellido:\s*apellido/.test(html));
 check('no queda el login por PIN', !/id="loginPin"/.test(html));
 
 /* ---------- 3. Perfil ---------- */

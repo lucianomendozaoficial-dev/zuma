@@ -3482,7 +3482,6 @@ img, svg, video, canvas { max-width: 100%; }
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-<script src="global.js"></script>
 <script src="tenant.js"></script>
 
 <script>
@@ -5216,7 +5215,7 @@ const App = (() => {
   }
   function logoutUser() {
     const token = getSessionToken();
-    if (token) { try { ZumaGlobal.rpc('zuma_global_customer_logout', { p_token: token }); } catch (e) {} }
+    if (token) { try { ZumaTenant.rpc('zuma_customer_logout', { p_token: token }); } catch (e) {} }
     saveSessionToken('');
     localStorage.removeItem(USER_KEY);
     updateUserUI();
@@ -5260,7 +5259,7 @@ const App = (() => {
       return null;
     }
     try {
-      const profile = await ZumaGlobal.rpc('zuma_global_customer_profile', { p_token: token });
+      const profile = await ZumaTenant.rpc('zuma_customer_profile', { p_token: token });
       if (!profile || !profile.dni) throw new Error('sin perfil');
       saveUserLocal(profile);
       return profile;
@@ -5441,7 +5440,7 @@ const App = (() => {
     }
 
     try {
-      const res = await ZumaGlobal.rpc('zuma_global_customer_login', {
+      const res = await ZumaTenant.rpc('zuma_customer_login_passwordless', {
         p_nombre: nombre, p_apellido: apellido, p_dni: dni,
       });
       if (!res || !res.ok) {
@@ -5522,7 +5521,7 @@ const App = (() => {
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creando cuenta...';
     }
     try {
-      const res = await ZumaGlobal.rpc('zuma_global_customer_register', {
+      const res = await ZumaTenant.rpc('zuma_customer_register_passwordless', {
         p_nombre: u.nombre,
         p_apellido: u.apellido,
         p_dni: u.dni,
@@ -5538,7 +5537,7 @@ const App = (() => {
           if (loginDni) loginDni.value = u.dni;
           if (loginNombre) loginNombre.value = u.nombre;
           if (loginApellido) loginApellido.value = u.apellido;
-          switchAuthMode('login');
+          switchAuthMode('login', { keepValues: true });
           return;
         }
         showToast('Revisá los datos e intentá de nuevo.', 'error');
@@ -5699,7 +5698,7 @@ const App = (() => {
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Guardando…';
     try {
-      const res = await ZumaGlobal.rpc('zuma_global_customer_update', { p_token: getSessionToken(), p_fields: fields });
+      const res = await ZumaTenant.rpc('zuma_customer_update', { p_token: getSessionToken(), p_fields: fields });
       if (!res || !res.ok) { err.textContent = 'No se pudo guardar el perfil.'; return; }
       saveUserLocal(res.profile);
       closeProfileEdit();
@@ -6026,7 +6025,7 @@ const App = (() => {
     try {
       const u = getUser();
       if (u) {
-        const res = await ZumaGlobal.rpc('zuma_global_customer_update', {
+        const res = await ZumaTenant.rpc('zuma_customer_update', {
           p_token: getSessionToken(),
           p_fields: { historial: history },
         });
@@ -6781,27 +6780,9 @@ const Cart = (() => {
     });
     let profile = App.getUser();
     try {
-      profile = await ZumaGlobal.rpc('zuma_global_customer_profile', { p_token: App.getSessionToken() });
+      profile = await ZumaTenant.rpc('zuma_customer_profile', { p_token: App.getSessionToken() });
       if (profile && profile.dni) App.saveUserLocal(profile);
     } catch (e) {}
-    try {
-      const p = profile || App.getUser() || {};
-      if (p.dni) {
-        await ZumaGlobal.rpc('zuma_global_purchase_record', {
-          p_super_id: currentTenant ? currentTenant.id : 'S001',
-          p_sale: {
-            id: sale.id,
-            total: sale.total,
-            metodoPago: metodoPago,
-            fecha: sale.fecha,
-            items: sale.items,
-            cajera: sale.cajera || '',
-            caja: sale.caja || '',
-            cliente: { dni: p.dni, nombre: p.nombre || '', apellido: p.apellido || '' },
-          },
-        });
-      }
-    } catch (e) { console.warn('[Global] Compra:', e.message); }
     cart = [];
     saveCart();
     pendingSale = null;
